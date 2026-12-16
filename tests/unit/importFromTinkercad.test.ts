@@ -105,23 +105,17 @@ describe("Import window: From Tinkercad entry (Discussion #2644)", () => {
     expect(hint).toMatch(/keine Verantwortung/i);
   });
 
-  it("shares the URL constant with WelcomeGuideBody and states no responsibility on the start page", async () => {
-    for (const [language, pattern] of [
-      ["en", /no responsibility/i],
-      ["de", /ohne Verantwortung/i],
-    ] as const) {
+  it("keeps the third-party importer in the editor and shows a short local welcome guide", async () => {
+    for (const language of ["th", "en", "de"] as const) {
       await setLanguage(language, false);
       const host = document.createElement("div");
-      document.body.appendChild(host);
       const welcomeRoot = createRoot(host);
-      act(() => {
-        welcomeRoot.render(createElement(WelcomeGuideBody, { tr: (key) => t(key) }));
-      });
-      const anchor = host.querySelector<HTMLAnchorElement>(`.dashboard-welcome-switch a[href="${TINKERCAD_IMPORTER_URL}"]`);
-      expect(anchor, language).not.toBeNull();
-      expect(host.querySelector(".dashboard-welcome-switch")?.textContent ?? "").toMatch(pattern);
+      act(() => welcomeRoot.render(createElement(WelcomeGuideBody, { tr: (key) => t(key) })));
+      expect(host.querySelectorAll("ol > li")).toHaveLength(4);
+      expect(host.querySelectorAll("a")).toHaveLength(2);
+      expect(host.innerHTML).not.toMatch(/youtube|tinkercad-layerling-importer|Fusion 360/i);
+      if (language === "th") expect(host.textContent).toContain("ไม่ต้องสมัครบัญชี");
       act(() => welcomeRoot.unmount());
-      host.remove();
     }
   });
 });

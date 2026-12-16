@@ -10,3 +10,5 @@ For an unpacked archive set CF_PAGES_COMMIT_SHA to the 40-character commit from 
 Serve apps/web/.next-export at the origin root over HTTPS. Server-only features are unavailable.
 This software uses facilities of the Open CASCADE Technology software.
 For component licenses and OCCT build information see CAD-NOTICES.txt in the exported site.
+
+2026-12-16: Shortened the welcome guide, removed homepage video listings and disabled the upstream announcement feed.

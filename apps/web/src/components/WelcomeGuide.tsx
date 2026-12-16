@@ -1,6 +1,5 @@
 import { guideHref, type GuideChapter } from "@/lib/guideLinks";
 import { LANGUAGE_INFO, type Language, type MessageKey } from "@/lib/i18n";
-import { LAYERLING_VIDEOS } from "@/lib/layerlingVideos";
 
 type Translate = (key: MessageKey) => string;
 
@@ -9,23 +8,6 @@ const STEPS = [
   ["welcome.step2Title", "welcome.step2Body"],
   ["welcome.step3Title", "welcome.step3Body"],
   ["welcome.step4Title", "welcome.step4Body"],
-] as const satisfies ReadonlyArray<readonly [MessageKey, MessageKey]>;
-
-/**
- * What layerling does, in a few groups. The full list is the guide chapter "features" the link below
- * leads to; a new feature goes there, and here only when a group no longer says what it is. The same
- * text is what search engines read (see StaticIntro).
- */
-const GROUPS = [
-  ["welcome.groupBuildTitle", "welcome.groupBuildBody"],
-  ["welcome.groupEdgesTitle", "welcome.groupEdgesBody"],
-  ["welcome.groupShapeTitle", "welcome.groupShapeBody"],
-  ["welcome.groupFitTitle", "welcome.groupFitBody"],
-  ["welcome.groupHelpersTitle", "welcome.groupHelpersBody"],
-  ["welcome.groupPrintTitle", "welcome.groupPrintBody"],
-  ["welcome.groupFilesTitle", "welcome.groupFilesBody"],
-  ["welcome.groupWayTitle", "welcome.groupWayBody"],
-  ["welcome.groupAiTitle", "welcome.groupAiBody"],
 ] as const satisfies ReadonlyArray<readonly [MessageKey, MessageKey]>;
 
 /** A bookmark by a member of the community that turns a Tinkercad design into a .lyl file; not part of layerling. */
@@ -44,29 +26,11 @@ function chapterHref(overview: string, chapter: GuideChapter) {
 
 /** The body of the welcome panel on the start page. */
 export function WelcomeGuideBody({ tr }: { tr: Translate }) {
+  const overview = tr("welcome.guideUrl");
+  const hasIntro = overview === "/guide-th/index.html" || overview === "/guide/index.html";
   return (
     <>
-      <p>{tr("welcome.lead")}</p>
-      <p className="dashboard-welcome-switch">
-        <strong>{tr("welcome.switchTitle")}</strong> {tr("welcome.switchBody")} {tr("welcome.switchImport")}{" "}
-        <a href={TINKERCAD_IMPORTER_URL} target="_blank" rel="noopener noreferrer">
-          {tr("welcome.switchImportLink")}
-        </a>
-      </p>
-      <div className="dashboard-welcome-more">
-        <h3>{tr("welcome.groupsTitle")}</h3>
-        <ul>
-          {GROUPS.map(([title, body]) => (
-            <li key={title}>
-              <strong>{tr(title)}:</strong> {tr(body)}
-            </li>
-          ))}
-        </ul>
-        <a className="dashboard-welcome-guide-link" href={chapterHref(tr("welcome.guideUrl"), "features")}>
-          {tr("welcome.allFeatures")}
-          <span aria-hidden="true">&rarr;</span>
-        </a>
-      </div>
+      {hasIntro && <p>{tr("welcome.lead")}</p>}
       <ol>
         {STEPS.map(([title, body]) => (
           <li key={title}>
@@ -75,35 +39,12 @@ export function WelcomeGuideBody({ tr }: { tr: Translate }) {
           </li>
         ))}
       </ol>
-      <div className="dashboard-welcome-more dashboard-welcome-videos">
-        <h3>{tr("welcome.videosTitle")}</h3>
-        <ul>
-          {LAYERLING_VIDEOS.map((video) => (
-            <li key={video.url}>
-              <a href={video.url} target="_blank" rel="noopener noreferrer">
-                {video.title}
-              </a>{" "}
-              <span className="dashboard-welcome-video-meta">
-                {video.channel} · {video.lang}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="dashboard-welcome-help">{tr("welcome.videosHint")}</p>
+      <div className="cad-guide-links">
+        <a className="dashboard-welcome-guide-link" href={overview}>{tr("welcome.guideLink")} →</a>
+        <a className="dashboard-welcome-guide-link" href={chapterHref(overview, "features")}>
+          {tr("welcome.allFeatures").replace(/layerling/gi, "ArtMediaCAD")} →
+        </a>
       </div>
-      <div className="dashboard-welcome-more">
-        <h3>{tr("welcome.localTitle")}</h3>
-        <p>{tr("welcome.localBody")}</p>
-      </div>
-      <p className="dashboard-welcome-help">{tr("welcome.help")}</p>
-      <a className="dashboard-welcome-guide-link" href={tr("welcome.guideUrl")}>
-        {tr("welcome.guideLink")}
-        <span aria-hidden="true">&rarr;</span>
-      </a>
-      <a className="dashboard-welcome-guide-link" href={chapterHref(tr("welcome.guideUrl"), "faq")}>
-        {tr("dashboard.faq")}
-        <span aria-hidden="true">&rarr;</span>
-      </a>
     </>
   );
 }

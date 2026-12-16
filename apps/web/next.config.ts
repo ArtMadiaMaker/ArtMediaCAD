@@ -39,6 +39,7 @@ const nextConfig: NextConfig = {
   distDir: isStaticExport ? ".next-export" : process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   allowedDevOrigins: ["localhost", "127.0.0.1", ...extraAllowedDevOrigins],
   env: {
+    NEXT_PUBLIC_ANNOUNCEMENTS: "off",
     NEXT_PUBLIC_STATIC_EXPORT: isStaticExport ? "true" : "false",
     NEXT_PUBLIC_OCCT_RUNTIME_VERSION: occtRuntimeVersion,
     NEXT_PUBLIC_JAPANESE_FONT_VERSION: japaneseFontVersion,

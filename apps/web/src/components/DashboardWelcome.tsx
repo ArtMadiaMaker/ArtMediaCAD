@@ -43,8 +43,8 @@ export function DashboardWelcome({ open, onHide }: { open: boolean; onHide: () =
     <div className="dashboard-welcome-frame" id="welcome">
       <details className="dashboard-welcome" open={open}>
         <summary className="dashboard-welcome-summary">
-          <span className="dashboard-welcome-summary-title">{t("welcome.teaserTitle")}</span>
-          <span className="dashboard-welcome-summary-hint">{t("welcome.teaserHint")}</span>
+          <span className="dashboard-welcome-summary-title">{t("welcome.teaserTitle").replace(/layerling/gi, "ArtMediaCAD")}</span>
+          <span className="dashboard-welcome-summary-hint">{["/guide-th/index.html", "/guide/index.html"].includes(t("welcome.guideUrl")) ? t("welcome.teaserHint") : t("welcome.guideLink")}</span>
         </summary>
         <div className="dashboard-welcome-body">
           <WelcomeGuideBody tr={t} />

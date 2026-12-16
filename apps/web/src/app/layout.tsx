@@ -38,7 +38,7 @@ import { VIEW_CUBE_POSITION_BOOT_SCRIPT } from "@/lib/viewCubePosition";
 
 const NAME = "ArtMediaCAD";
 const TITLE = "ArtMediaCAD · ออกแบบงานพิมพ์ 3 มิติ";
-const DESCRIPTION = "Free 3D CAD in your browser, no account, easy for people coming from Tinkercad: fillets, chamfers, hollowing and threads. Export to STL, 3MF and STEP.";
+const DESCRIPTION = "Design parts for 3D printing with ArtMediaCAD in your browser. Start for free without an account or installation. Export STL, 3MF and STEP.";
 
 // Tells search engines what layerling is: a free web application, not an
 // article about one.
@@ -155,7 +155,7 @@ function GermanStaticIntro() {
     <noscript>
       <main className="visually-hidden">
         <section lang="de">
-          <h2>{tr("welcome.teaserTitle")}</h2>
+          <h2>{tr("welcome.teaserTitle").replace(/layerling/gi, "ArtMediaCAD")}</h2>
           <WelcomeGuideBody tr={tr} />
         </section>
       </main>
