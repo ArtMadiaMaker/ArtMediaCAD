@@ -1,0 +1,48 @@
+{
+  "id": "/",
+  "name": "ArtMediaCAD",
+  "short_name": "ArtMediaCAD",
+  "description": "ออกแบบชิ้นงาน 3 มิติสำหรับงานพิมพ์",
+  "lang": "th",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/vnd.layerling.project+zip": [
+          ".lyl"
+        ],
+        "model/stl": [
+          ".stl"
+        ],
+        "model/3mf": [
+          ".3mf"
+        ]
+      }
+    }
+  ],
+  "orientation": "any",
+  "background_color": "#f3f9ff",
+  "theme_color": "#006fbe",
+  "categories": [
+    "graphics",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/artmedia.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
