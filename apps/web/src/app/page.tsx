@@ -62,7 +62,6 @@ import { GuideHelpLink } from "@/components/GuideHelpLink";
 import { WelcomeGuideBody } from "@/components/WelcomeGuide";
 import { DashboardWelcome, useWelcomeHidden } from "@/components/DashboardWelcome";
 import { BackupStatusShield, BrowserBackupNote, DesignTabs, YourBackupCard, backupStatus, type DesignTab } from "@/components/DesignTabs";
-import { InstallAppHint } from "@/components/InstallAppHint";
 import { TabletHint } from "@/components/TabletHint";
 import { WhatsNewCard } from "@/components/WhatsNewCard";
 import { AnnouncementCard } from "@/components/AnnouncementCard";
@@ -5951,7 +5950,6 @@ function Dashboard({
           ) : null}
           {announcements.shown && !simpleMode ? <AnnouncementCard announcement={announcements.shown} reveal={announcements.reopened} onClose={announcements.close} /> : null}
           {whatsNew.view && !simpleMode ? <WhatsNewCard view={whatsNew.view} current={LYL_CREATED_WITH_VERSION} onClose={whatsNew.dismiss} /> : null}
-          {simpleMode ? null : <InstallAppHint />}
           {simpleMode ? null : <TabletHint />}
           <DesignTabs tabs={designTabs} active={activeSection} onSelect={onSelectSection}>
             {activeSection === "shared" ? (
